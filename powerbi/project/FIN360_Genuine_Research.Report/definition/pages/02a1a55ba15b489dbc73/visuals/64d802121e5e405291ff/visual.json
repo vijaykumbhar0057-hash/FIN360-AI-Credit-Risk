@@ -1,0 +1,123 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "64d802121e5e405291ff",
+  "position": {
+    "x": 650,
+    "y": 275,
+    "z": 8000,
+    "width": 610,
+    "height": 425,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "research_model"
+                    }
+                  },
+                  "Property": "model"
+                }
+              },
+              "queryRef": "research_model.model",
+              "nativeQueryRef": "model"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "research_model"
+                    }
+                  },
+                  "Property": "auc"
+                }
+              },
+              "queryRef": "research_model.auc",
+              "nativeQueryRef": "auc"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "research_model"
+                    }
+                  },
+                  "Property": "gini"
+                }
+              },
+              "queryRef": "research_model.gini",
+              "nativeQueryRef": "gini"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "research_model"
+                    }
+                  },
+                  "Property": "brier"
+                }
+              },
+              "queryRef": "research_model.brier",
+              "nativeQueryRef": "brier"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "research_model"
+                    }
+                  },
+                  "Property": "ks"
+                }
+              },
+              "queryRef": "research_model.ks",
+              "nativeQueryRef": "ks"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Model performance | historical research only'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

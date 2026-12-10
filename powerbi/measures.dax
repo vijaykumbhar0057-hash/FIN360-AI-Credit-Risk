@@ -1,0 +1,37 @@
+// Paste measures ONE AT A TIME in Power BI Desktop (New measure).
+// CSV tables must be named exactly as specified in powerbi/README.md.
+// No measures combine actual bank, corporate or synthetic exposures.
+// Metric key is unique. Do not sum metric[value_num] across arbitrary keys.
+Reported CRAR = CALCULATE(SELECTEDVALUE(metric[value_num]), metric[metric_id] = "bank_crar")
+Recomputed CRAR = DIVIDE(CALCULATE(SELECTEDVALUE(metric[value_num]),metric[metric_id]="bank_capital"), CALCULATE(SELECTEDVALUE(metric[value_num]),metric[metric_id]="bank_rwa"))
+Reported CET1 = CALCULATE(SELECTEDVALUE(metric[value_num]),metric[metric_id]="bank_cet1_reported")
+CET1 Recomputed = CALCULATE(SELECTEDVALUE(metric[value_num]),metric[metric_id]="bank_cet1_computed")
+Bank GNPA Latest = CALCULATE(SELECTEDVALUE(bank_quality[gnpa_ratio]),bank_quality[period]=DATE(2026,9,30))
+Bank NNPA Latest = CALCULATE(SELECTEDVALUE(bank_quality[nnpa_ratio]),bank_quality[period]=DATE(2026,9,30))
+Bank PCR Latest = CALCULATE(SELECTEDVALUE(bank_quality[pcr_reported]),bank_quality[period]=DATE(2026,9,30))
+Diagnostic Score = CALCULATE(SELECTEDVALUE(metric[value_num]),metric[metric_id]="diagnostic_score")
+Corporate Loan Ceiling Cr = CALCULATE(SELECTEDVALUE(metric[value_num]),metric[metric_id]="loan_ceiling")
+Corporate Funding Gap Cr = CALCULATE(SELECTEDVALUE(metric[value_num]),metric[metric_id]="funding_gap")
+Corporate RAROC Snapshot = CALCULATE(SELECTEDVALUE(metric[value_num]),metric[metric_id]="raroc")
+// Weighted contribution: keep original scenario weights; a scenario slicer returns its contribution, not renormalized loss.
+ECL 12m Weighted Cr = CALCULATE(SUM(v_ecl[weighted_ecl]),v_ecl[year]=1)
+ECL Lifetime Weighted Cr = SUM(v_ecl[weighted_ecl])
+// These next measures intentionally force all four years, all scenarios, even on filtered visuals.
+ECL 12m Baseline Cr = CALCULATE(SUM(v_ecl[weighted_ecl]), REMOVEFILTERS(scenario), REMOVEFILTERS(v_ecl),v_ecl[year]=1)
+ECL Lifetime Baseline Cr = CALCULATE(SUM(v_ecl[weighted_ecl]), REMOVEFILTERS(scenario), REMOVEFILTERS(v_ecl))
+// Sector-quality fact is a September-only synthetic snapshot, additive within that date only.
+Synthetic Exposure Cr = SUM(v_sector_quality[exposure])
+Synthetic NPA Cr = SUM(v_sector_quality[npa])
+Synthetic GNPA = DIVIDE([Synthetic NPA Cr],[Synthetic Exposure Cr])
+Synthetic HHI = SUMX(ALL(v_sector_quality[sector]),POWER(DIVIDE(CALCULATE(SUM(v_sector_quality[exposure])),CALCULATE(SUM(v_sector_quality[exposure]),REMOVEFILTERS(v_sector_quality[sector]))),2))
+// Only one model selected: no averaging probabilities across incompatible models.
+ML Test AUC = SELECTEDVALUE(ml_model[test_auc])
+ML Gini = IF(HASONEVALUE(ml_model[model]),2*[ML Test AUC]-1,BLANK())
+ML KS = SELECTEDVALUE(ml_model[ks])
+ML Brier = IF(HASONEVALUE(ml_model[model]),AVERAGEX(ml_prediction,POWER(ml_prediction[probability]-RELATED(ml_observation[target]),2)),BLANK())
+ML Recall 50 = DIVIDE(SELECTEDVALUE(ml_model[tp]),SELECTEDVALUE(ml_model[tp])+SELECTEDVALUE(ml_model[fn]))
+Demo Application Count = COUNTROWS(application)
+Demo Review Only Count = CALCULATE(COUNTROWS(application),application[route]="HUMAN_REVIEW_ONLY")
+Open Evidence Gates = CALCULATE(COUNTROWS(evidence),evidence[status]<>"DEMO VERIFIED")
+Actual Loan Decisions = CALCULATE(COUNTROWS(application),application[actual_decision]<>"NONE")
+Audit Baseline Count = COUNTROWS(audit_event)

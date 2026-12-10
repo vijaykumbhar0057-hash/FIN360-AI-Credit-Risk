@@ -1,0 +1,7 @@
+# Publication and reproducibility policy
+
+This repository is a source-code portfolio, not a full executable archive. The original local FIN360 installation retains its source workbook, generated files and dependencies. A recruiter can inspect code, schemas, test definitions and architecture; full execution requires the original permitted inputs and archive layout. The optional PBIP definitions retain local CSV paths; change data-source paths before refreshing on another machine. They contain no intentionally bundled PBIX or cached dataset.
+
+Do not commit raw UCI records, individual predictions, borrower evidence, SQLite databases, proprietary research PDFs, Excel workbooks, `.pbix`, credentials, or generated output folders. Review even code and JSON for confidential information. The `.gitignore` is defense in depth; it cannot protect a file already tracked by Git. A private repository still uploads files to GitHub. Make it public only after reviewing redistribution rights and screenshots. No license is selected for you: add an appropriate license only if you have rights to all material it covers.
+
+The CI workflow checks Python syntax only. Full financial checks require local fixtures. Build-environment tests and user-reported Windows execution are different types of evidence. Do not claim independently audited models, live prices, real lending approvals, or production suitability. Source code was developed with AI assistance; the portfolio owner should understand and be able to reproduce the calculations and demonstrate the software.

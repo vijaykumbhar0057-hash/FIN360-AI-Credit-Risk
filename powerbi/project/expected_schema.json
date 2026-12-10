@@ -1,0 +1,42 @@
+{
+  "research_dataset": {
+    "dataset_id": "string",
+    "dataset": "string",
+    "source_url": "string",
+    "outcome": "string",
+    "source_sha256": "string",
+    "rows": "int64",
+    "events": "int64",
+    "development_n": "int64",
+    "calibration_n": "int64",
+    "test_n": "int64",
+    "source_checks": "int64",
+    "selected_model": "string",
+    "scope": "string",
+    "corporate_pd": "string"
+  },
+  "research_model": {
+    "dataset_id": "string",
+    "model": "string",
+    "test_n": "int64",
+    "test_events": "int64",
+    "auc": "double",
+    "gini": "double",
+    "ks": "double",
+    "brier": "double",
+    "mean_probability": "double",
+    "observed_rate": "double",
+    "cv_auc": "double",
+    "selected": "int64"
+  },
+  "research_check": {
+    "dataset_id": "string",
+    "check": "string",
+    "status": "string"
+  },
+  "research_s8_shap_global": {
+    "dataset_id": "string",
+    "feature": "string",
+    "mean_abs_shap": "double"
+  }
+}

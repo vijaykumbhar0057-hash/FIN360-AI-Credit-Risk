@@ -1,0 +1,32 @@
+# FIN360 AI | Module 2 Stage 8 — ML credit laboratory
+
+**Research only.** The executed run is synthetic, not a bank's approved credit model. Automotive Axles actual PD remains unestimated. ICICI Bank asset quality and previous stages are retained without assigning any retail score to these cases.
+
+## Start on Windows
+1. Install 64-bit Python 3.12 and extract the ZIP into a short path such as C:\\FIN360\\stage8.
+2. Double-click `run_windows.bat`, which creates a virtual environment, installs pinned dependencies, runs the synthetic pipeline into output_rerun and executes tests.
+3. Or run `py -3.12 -m venv .venv`, `.venv\Scripts\python.exe -m pip install -r requirements.txt`, `.venv\Scripts\python.exe ml_credit.py --mode synthetic --output output`, `.venv\Scripts\python.exe -m unittest -v test_ml`.
+4. Open the supplied Stage 8 Excel master. It is a frozen reporting/reconciliation layer for the shipped run. The training engine is Python, not Excel formulas. Re-running with other versions may produce slight changes. `verify_export.py` validates the shipped baseline.
+5. Genuine historical data: visit https://archive.ics.uci.edu/dataset/573/south+german+credit+update, extract `SouthGermanCredit.asc` to `data/`, run `run_uci_windows.bat` or `.venv\Scripts\python.exe ml_credit.py --mode uci --input data\SouthGermanCredit.asc --output output_uci`. Original raw file unavailable here; reader tested on fabricated schema fixture only. Verify original header, counts and codebook before relying on results. The alternate output directory avoids mixing genuine and synthetic results. The supplied workbook remains synthetic. Do not overwrite it with actual results without relabelling. For a genuine-run workbook, adapt the builder's data status captions and validation references first; the builder is designed for the shipped synthetic baseline and requires artifact_tool.
+
+## Learn the model
+- Seed 360; 6000 fictional observations, label 1 = bad, 0 = good. Generator defines nonlinear relationships deliberately; it does not reproduce historical German data. Missing values injected at ~1.5%. Age generated independently and audit only.
+- Eight predictors: duration, amount, installment rate code, checking status, history, savings, employment duration, existing credits. Only duration and amount are continuous inputs; installment ratio and other codes encoded categorically. Log amount and log amount/duration are engineered from raw features; amount/duration is not EMI. In actual UCI data credit amount is monotonically transformed, so the derived ratio is only a proxy. All training-dependent transformations fitted inside CV. Invalid codes or nonpositive amount/duration become missing; median imputation/indicators for continuous fields and missing code -99 for categorical fields. Unknown categories ignored at transform.
+- 60/20/20 stratified split, 4-fold stratified development CV. Grid search ROC AUC. Logistic C, class weights; tree depth and minimum leaf size; random forest depth, leaf size, class weights (80 trees); gradient boosting number of estimators, depth, learning rate (unweighted baseline). No SMOTE, no test tuning. Balanced weights inverse to class frequencies within each fit. Calibration on separate 20%: logistic regression of observed label on clipped raw score logit, C=1000. Test used only for evaluation. Champion locked by development CV; differences are small and not evidence of superiority. No independent temporal cohort.
+- AUC = pairwise ranking probability with half credit for ties. Gini = 2 AUC - 1. KS = max(TPR-FPR). AP = sum of precision multiplied by incremental recall, not trapezoidal PR AUC. Brier = mean squared probability error. Log loss penalizes confident wrong probabilities. Threshold 0.5 is diagnostic; no loan approval.
+- Permutation importance: 5 repeat shuffles per original feature, test AUC drop. SHAP ExactExplainer explains final calibrated probability through the full pipeline with 24 fixed development background rows and 20 test rows. Prediction = background mean + sum of eight Shapley contributions. These are model associations, not causality; interventional masking can break feature dependence. Global importance = mean absolute SHAP on these 20 records only.
+- Fairness: age groups 18–29, 30–49, 50+, report counts, positive flags, FPR, TPR, AUC, observed vs estimated rates. No protected feature used in prediction, but proxy discrimination possible. Age-only synthetic audit cannot prove fairness, and the actual UCI sex/marital field cannot reliably identify sex. No production decisions.
+- Drift: PSI using ten fixed probability bins with 0.5 pseudo-counts per bin. Compare development against holdout and deliberately shifted holdout (duration x1.35, amount x1.5, status code 1). No actual time drift or shifted label performance inferred.
+- UCI oversampled bad credits; no known population event rate or fixed default horizon. Recalibrating to the sampled outcome does not estimate a real 12-month PD. No connection to actual bank borrowers, no real sanctions.
+
+## Output files
+`output/metrics.csv` model comparison; `cv.csv` all candidates; `test_predictions.csv` independent scores; `calibration.csv` reliability bins; `thresholds.csv` diagnostic threshold results; `curves.csv` all ROC and precision-recall points; `permutation.csv`, `shap_global.csv`, `shap_local.csv`, `fairness.csv`, `drift.csv`, `eda.csv`, `splits.csv`, `checks.csv`, `summary.json`. `test_results.txt`, `verification.txt` and `run.log` are execution records. `build_workbook.py` appends the 12 Stage 8 worksheets. It requires artifact_tool, not included in normal Windows dependencies. Formula checks are frozen baseline comparisons.
+
+## Sources
+- UCI: https://archive.ics.uci.edu/dataset/573/south+german+credit+update (1973–1975, 1000, 700 good/300 bad, oversampled, corrected codebook, CC BY 4.0).
+- Calibration: https://scikit-learn.org/stable/modules/calibration.html
+- Feature importance: https://scikit-learn.org/stable/modules/permutation_importance.html
+- SHAP: https://shap.readthedocs.io/en/stable/generated/shap.ExactExplainer.html
+
+## Governance
+Training data lineage, model versions, permission controls, independent model-risk review, real-label quality, segment-level calibration, temporal stability, subgroup fairness, borrower-level consent, audit and manual override policies required before any operational lending use. This educational laboratory has none of that authorization.

@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "34cdc3f47e2a4605bd06",
+  "position": {
+    "x": 20,
+    "y": 508,
+    "z": 14000,
+    "width": 610,
+    "height": 192,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "research_dataset"
+                    }
+                  },
+                  "Property": "dataset_id"
+                }
+              },
+              "queryRef": "research_dataset.dataset_id",
+              "nativeQueryRef": "dataset_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "research_dataset"
+                    }
+                  },
+                  "Property": "selected_model"
+                }
+              },
+              "queryRef": "research_dataset.selected_model",
+              "nativeQueryRef": "selected_model"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "research_dataset"
+                    }
+                  },
+                  "Property": "outcome"
+                }
+              },
+              "queryRef": "research_dataset.outcome",
+              "nativeQueryRef": "outcome"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "research_dataset"
+                    }
+                  },
+                  "Property": "corporate_pd"
+                }
+              },
+              "queryRef": "research_dataset.corporate_pd",
+              "nativeQueryRef": "corporate_pd"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Research scope | corporate PD not estimated'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

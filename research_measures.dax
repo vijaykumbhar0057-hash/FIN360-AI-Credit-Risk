@@ -1,0 +1,17 @@
+// Import research_dataset and research_model. Single-direction relationship dataset_id 1:*.
+// Add each definition individually, excluding comments. Filter to one dataset and one model.
+Research Test AUC = SELECTEDVALUE(research_model[auc])
+
+Research Brier = SELECTEDVALUE(research_model[brier])
+
+Research Gini = SELECTEDVALUE(research_model[gini])
+
+Research Test Observations = SELECTEDVALUE(research_model[test_n])
+
+Research Observed Rate = SELECTEDVALUE(research_model[observed_rate])
+
+Research Mean Probability = SELECTEDVALUE(research_model[mean_probability])
+
+Research Selected Model = SELECTEDVALUE(research_dataset[selected_model])
+
+Research Source Records = SELECTEDVALUE(research_dataset[rows])
